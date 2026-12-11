@@ -74,6 +74,7 @@ function etapa3(){
   const v = i => ops[i] ? esc(ops[i]) : "";
   app.innerHTML = '<div class="card"><div class="tag">POSADA NAVIDEÑA BY DAVEE 2026</div>'
    +'<h1>&#127881; ¡Ahora es tu turno de soñar! &#128584;</h1>'
+   +'<p class="sub" style="background:#fdf3e3;border:1px solid #e8c87a;border-radius:10px;padding:8px">&#127873; Tu afortunado(a): <b>'+esc(yo.recibe)+'</b></p>'
    +'<p class="sub">Tu santa secreto ya está tramando cómo sorprenderte... Ayúdale un poquito &#128521; y escribe <b>3 opciones de regalo</b> que te harían muy feliz. ¡Sin miedo: pide como si le escribieras a Santa! &#127877;&#10024;</p>'
    +'<label>Opción 1<input id="op1" placeholder="Ej. Libro de cocina mexicana" value="'+v(0)+'"></label>'
    +'<label>Opción 2<input id="op2" placeholder="Ej. Tarjeta de regalo de librería" value="'+v(1)+'"></label>'
