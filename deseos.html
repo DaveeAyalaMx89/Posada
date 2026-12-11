@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deseos — Posada Navideña By Davee 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: linear-gradient(160deg, #1a2f23 0%, #0f2018 60%, #0a1710 100%); color:#f3e9d2; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px 14px; }
+  .card { max-width:520px; width:100%; background: rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.45); border-radius:18px; padding:28px 22px; text-align:center; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
+  .kicker { letter-spacing:3px; font-size:11px; color:#d4af37; text-transform:uppercase; }
+  h1 { font-size:24px; margin:10px 0 4px; color:#fff; }
+  .sub { font-size:14px; color:#cdbf9f; margin-bottom:14px; }
+  .gift { font-size:64px; margin:8px 0; }
+  .nombre { font-size:26px; color:#ffd968; margin:6px 0 14px; }
+  .opciones { text-align:left; margin:0 auto 14px; max-width:420px; }
+  .opciones li { font-size:18px; margin:10px 0 10px 22px; line-height:1.35; }
+  .nota { background: rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.35); border-radius:12px; padding:12px 14px; font-size:15px; text-align:left; margin:12px 0; line-height:1.45; }
+  .nota b { color:#ffd968; }
+  .tag { display:inline-block; background:#b8860b; color:#fff; border-radius:999px; padding:6px 14px; font-size:13px; letter-spacing:1px; margin-top:6px; }
+  .foot { margin-top:16px; font-size:13px; color:#a8977a; line-height:1.5; }
+  .error { font-size:17px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+const DESEOS = {"Hb4a54gXQLpI3bSg": {"para": "Azul Loe", "opciones": ["Tarjeta de regalo de lego", "Tarjeta de regalo de gandhi", "Tarjeta de regalo de Amazon"], "nota": "La verdad, no supe muy bien qué pedir, así que te dejo algunas opciones que podrían facilitarte la búsqueda: una tarjeta de regalo de LEGO, Gandhi o Amazon. Y si prefieres elegir algo, te comparto algunas pistas: mi color favorito es el negro, me gustan mucho los LEGO y temas como Naruto, Harry Potter y cosas por el estilo. Pero sobre todo, no te compliques demasiado. Lo bonito es compartir el momento, pasarla bien y disfrutar de estas fechas. ¡Espero que tengas una muy feliz Navidad! 🎄✨"}, "fsgsu9zw8oSlPsbU": {"para": "Laura Chavez", "opciones": ["Termo thermoflask", "Cetaphil limpiador facial diario", "Perfume árabe lattafa khamrah waha"], "nota": "Color del termo liso, limpiador facial piel grasa, perfume es color azul."}, "ikQnHyRGCntnrWCg": {"para": "Raul Moreno", "opciones": ["Pechera/Mariconera", "Chandal de entrenamiento futbol", "Pants jogger conjunto deportivo"], "nota": "Talla M, equipo Liverpool FC."}, "8pUKB4DvbaPy3aTe": {"para": "Edgard Escobar", "opciones": ["Camisa", "Sudadera", "Mochila negra"], "nota": "Talla M"}, "PcvwAFjBaMbfvH-h": {"para": "Naharai Lucena", "opciones": ["Productos bath and body works (todo menos velas)", "Ropa o Suéter de rayas (jeje me gustan mucho las rayas)", "Tenis talla 25"], "nota": ""}, "yphwvFEIPbpNan47": {"para": "Maricela Ayala", "opciones": ["Bolso de hombro o mano", "Chamarra de mezclilla nega", "Tenis blancos"], "nota": "Talla M o tenis número 5."}, "tmq0zDtjg9lqZjfy": {"para": "Rebeca Vazquez", "opciones": ["Ropa", "Zapatos", "Suéter"], "nota": "Talla M/32 color que sea."}, "tWaUp5fPHB9Za0_A": {"para": "Arturo Contreras", "opciones": ["Sudadera blanca, negra", "Una playera tipo polo o playera deportiva", "Una pijama"], "nota": "Talla m colores claros azul, blanco, o negro."}, "e6dpW3i4OcnCigFo": {"para": "Pamela Nava", "opciones": ["Makeup", "Libros", "Dulces"], "nota": ""}, "Yz8BpqsVY527BT3R": {"para": "Alexa Uribe", "opciones": ["Funko de Demon Slayer o Black Clover", "Algo de The vampire diaries la serie", "LEGO plantas o flores o algo de gym"], "nota": "Sudadera talla M, playera o blusas M."}, "1sxN3zfsUnwKpDlB": {"para": "David Ayala", "opciones": ["Chamarra", "Sueter", "Bufanda"], "nota": "Talla chica o XS"}, "rJd3TCBvgGIrzQlb": {"para": "Katia Hernandez", "opciones": ["Portagel", "Un top negro o rojo", "Un llavero de algún personaje"], "nota": "Colores: rojo, rosa pastel y negro. Portagel de preferencia con diseños de florecitas o algo muy girlie"}, "CKqXbsCoG3PyTUl2": {"para": "Mario Gonzalez", "opciones": ["Unos lentes de sol", "Un perfume", "Una playera negra lisa"], "nota": "Lentes y tallas soy M normalmente y aromas en perfumes pues lo que sea más los frescos, pueden ser de Zara o comprarle a David el vende perfumes jaja"}, "qxtja9DPO2UWjuGu": {"para": "Dulce Rosiles", "opciones": ["Playera deportiva negra, gris o azul", "Sudadera deportiva negra", "Gorra curva color oscuro o rosa"], "nota": "Talla Mediana"}, "Bj9GMeXG47OwaHw3": {"para": "Citlalli Castañeda", "opciones": ["Una cartera azul o negra", "Unas pantunflas suaves y cómodas que no sean de muñecos", "Algo de harry potter o Mulán"], "nota": "Calzo del número 5"}, "v5wakao7H-kXnV3Z": {"para": "Mabel Vaqueiro", "opciones": ["Hoodie oversize", "bolsa de noche", "Accesorios ipad A16 11 pulg TikTok shop jajajajaj"], "nota": "Full negro, oversize"}, "-QYTJLuK6hHZM-JF": {"para": "Javier Escobar", "opciones": ["Suéter", "Perfume", "Tarjeta de regalo de Steam"], "nota": ""}, "VbBwuhqMumyw_CzG": {"para": "Reyna Apodaca", "opciones": ["https://a.co/d/0fcpTDbe", "https://a.co/d/0aZgf58K", "Algo de gatos o villanas de disney (peluche, sweter, guantes, bufanda, playera, calcetas) https://a.co/d/0fcpTDbe"], "nota": "2XL, negro, púrpura, rosa pastel"}, "_W6lSGm-FtyqzXoD": {"para": "Alfredo Valverde", "opciones": ["Playera Nike", "Playera New era"], "nota": ""}, "nDjxNXyVXGJcTKAF": {"para": "Yessica Carcamo", "opciones": ["Bolsa de girl 🎀", "Termo para café", "Un conjunto de gym negro"], "nota": "Unitalla"}};
+const t = new URLSearchParams(location.search).get('t');
+const app = document.getElementById('app');
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+const d = t && DESEOS[t];
+if (!d) {
+  app.innerHTML = '<div class="gift">🎁</div><p class="error">Este enlace no es válido. Usa el enlace personal que te llegó por WhatsApp.</p>';
+} else {
+  const lis = d.opciones.map(o => '<li>' + esc(o) + '</li>').join('');
+  const nota = d.nota ? '<div class="nota"><b>Nota:</b> ' + esc(d.nota) + '</div>' : '';
+  app.innerHTML =
+    '<div class="kicker">Posada Navideña By Davee 2026</div>' +
+    '<div class="gift">🎁</div>' +
+    '<h1>¡Tu afortunado(a) ya eligió!</h1>' +
+    '<p class="sub">Estas son las opciones de regalo de</p>' +
+    '<div class="nombre">' + esc(d.para) + '</div>' +
+    '<ol class="opciones">' + lis + '</ol>' +
+    nota +
+    '<span class="tag">Regalo de $400 a $600</span>' +
+    '<p class="foot">Intercambio: 9:30 p. m. en la oficina.<br>🤫 Es secreto: no le digas que ya sabes qué quiere.</p>';
+}
+</script>
+</body>
+</html>
